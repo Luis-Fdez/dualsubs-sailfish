@@ -1,0 +1,43 @@
+name: Compilar RPM
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # La app es solo QML (sin código compilado): basta con rpmbuild, no hace falta el SDK de Sailfish
+      - name: Preparar rpmbuild
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
+
+      - name: Construir el paquete
+        run: |
+          mkdir -p rpmbuild/SOURCES
+          cp -r qml icons dualsubs-frases.desktop rpmbuild/SOURCES/
+          rpmbuild --define "_topdir $PWD/rpmbuild" -bb dualsubs-frases.spec
+          cp rpmbuild/RPMS/noarch/*.rpm dualsubs-frases.rpm
+          rpm -qpl dualsubs-frases.rpm
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dualsubs-frases-rpm
+          path: dualsubs-frases.rpm
+
+      # Siempre en la misma dirección, para descargarlo desde el móvil
+      - name: Publicar en "ultima"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima --yes --cleanup-tag || true
+          gh release create ultima dualsubs-frases.rpm \
+            --title "Última versión" \
+            --notes "Compilado desde ${GITHUB_SHA::7}. Descarga dualsubs-frases.rpm en el móvil e instálalo." \
+            --prerelease

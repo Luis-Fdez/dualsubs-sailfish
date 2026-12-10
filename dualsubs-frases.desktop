@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Frases
+Name[es]=Frases
+Comment=Tarjetas de frases con etiquetas y repaso espaciado
+Icon=dualsubs-frases
+Exec=sailfish-qml dualsubs-frases
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=com.luisfdez
+ApplicationName=frases
+Sandboxing=Disabled
