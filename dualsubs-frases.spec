@@ -1,6 +1,6 @@
 Name:       dualsubs-frases
 Version:    0.1
-Release:    1
+Release:    2
 Summary:    Frases: tarjetas con etiquetas y repaso espaciado
 License:    MIT
 BuildArch:  noarch

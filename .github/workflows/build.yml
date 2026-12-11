@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # rpm 4.x: el rpm 6 de ubuntu-latest genera paquetes que el rpm de Sailfish puede no entender
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
